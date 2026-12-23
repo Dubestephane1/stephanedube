@@ -3,22 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Page Not Found | Stephane Dube</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/404.css">
+  <title>404 — Page Not Found | Stéphane Dubé</title>
   <link rel="icon" type="image/png" href="assets/odinicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700&display=swap">
+  <script>try{if(localStorage.getItem('sd-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <link rel="stylesheet" href="css/404.css">
 </head>
 <body>
-  <div class="container">
-    <div class="code-block">
-      <span class="code-ln">404</span>
+  <main class="frame">
+    <div class="meta-strip">
+      <span class="meta-code">HTTP 404 // ROUTE_NOT_FOUND</span>
+      <span class="meta-brand">Stéphane Dubé</span>
     </div>
-    <h1 class="grad-text">Page not found</h1>
-    <p>The page you're looking for doesn't exist — it may have moved, been renamed, or never lived here at all.</p>
-    <div class="actions">
-      <a class="btn-primary" href="./"><i class="fa-solid fa-house"></i> Back to Home</a>
-      <a class="btn-ghost" href="mailto:stephane@stephanedube.dev"><i class="fa-solid fa-envelope"></i> Contact Stephane</a>
+    <div class="card-body">
+      <h1>That page <em>doesn't exist.</em></h1>
+      <p>The link you followed may have moved, been renamed, or never existed on this domain.</p>
+      <div class="actions">
+        <a class="btn-primary" href="./">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Portfolio</span>
+        </a>
+        <a class="btn-ghost" href="mailto:stephane@stephanedube.dev">
+          <span>Contact Stéphane</span>
+        </a>
+      </div>
     </div>
-  </div>
+  </main>
 </body>
 </html>

@@ -1,246 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stéphane Dubé – Résumé | AI Engineer & Full-Stack Developer</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stéphane Dubé — Résumé | AI Engineer &amp; Full-Stack Developer</title>
+  <link rel="icon" type="image/png" href="assets/odinicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700&display=swap">
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --paper: #FCFBF8;
+      --ink: #121417;
+      --ink-2: #2C313A;
+      --muted: #525866;
+      --faint: #737A88;
+      --accent: #B34722;
+      --accent-soft: rgba(179, 71, 34, 0.08);
+      --border: rgba(18, 20, 23, 0.12);
+      --border-strong: rgba(18, 20, 23, 0.24);
+      --heading-font: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif-font: 'Instrument Serif', Georgia, serif;
+      --body-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono-font: 'JetBrains Mono', ui-monospace, monospace;
+    }
 
-        body {
-            font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
-            color: #1a1a2e;
-            background: #f3f5f9;
-            line-height: 1.5;
-            padding: 40px 20px;
-        }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        .page {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 44px 52px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-        }
+    body {
+      font-family: var(--body-font);
+      color: var(--ink-2);
+      background: var(--bg);
+      line-height: 1.56;
+      padding: 28px 20px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        header.centered { text-align: center; padding-bottom: 22px; border-bottom: 3px solid #2563eb; }
-        h1 { font-size: 30px; letter-spacing: 1px; color: #0f172a; }
-        .title-role {
-            font-size: 15px;
-            color: #2563eb;
-            background: rgba(37,99,235,0.08);
-            display: inline-block;
-            padding: 4px 14px;
-            border-radius: 999px;
-            font-weight: 600;
-            margin-top: 8px;
-        }
-        .contact { font-size: 12.5px; color: #444; margin-top: 12px; line-height: 1.9; }
-        .contact a { color: #2563eb; text-decoration: none; }
-        .contact a:hover { text-decoration: underline; }
-        .contact .divider { margin: 0 6px; color: #999; }
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a,
+    .toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono-font);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .toolbar .back-link {
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+    }
+    .toolbar .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .toolbar .print-btn {
+      background: var(--ink);
+      color: #FCFBF8;
+      border: 1px solid var(--ink);
+    }
+    .toolbar .print-btn:hover { background: var(--accent); border-color: var(--accent); }
 
-        h2 {
-            font-size: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #0f172a;
-            margin: 26px 0 12px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid #e3e9f1;
-        }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 46px 54px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(18, 20, 23, 0.08);
+    }
 
-        p { font-size: 13px; color: #333; }
+    header.resume-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+    }
 
-        ul { list-style: none; margin: 6px 0; }
-        ul li { font-size: 13px; color: #333; margin: 5px 0 5px 14px; position: relative; line-height: 1.55; }
-        ul li::before { content: "▸"; position: absolute; left: -14px; color: #2563eb; }
+    .head-identity h1 {
+      font-family: var(--heading-font);
+      font-size: 30px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .head-identity .role {
+      font-family: var(--serif-font);
+      font-style: italic;
+      font-size: 21px;
+      color: var(--accent);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
 
-        .skill { margin-bottom: 8px; }
-        .skill strong { color: #0f172a; }
-        .skill span { color: #333; }
+    .head-contact {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .head-contact a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .head-contact a:hover { color: var(--accent); text-decoration: underline; }
+    .head-contact .mono { font-family: var(--mono-font); font-size: 11.8px; }
+    .divider { margin: 0 6px; color: var(--border-strong); }
 
-        .links-subtle { font-size: 11px; color: #9aa3b2; line-height: 1.8; }
-        .links-subtle a { color: #9aa3b2; text-decoration: none; }
-        .links-subtle a:hover { color: #2563eb; text-decoration: underline; }
-        .links-subtle .divider { color: #c3cad6; }
+    section { margin-top: 24px; }
 
-        .job { margin-bottom: 20px; }
-        .job-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-        .job-title { font-size: 14.5px; font-weight: 700; color: #1a1a2e; }
-        .job-company { font-size: 13px; font-weight: 600; color: #2563eb; }
-        .job-meta { font-size: 12px; color: #777; }
-        .job-dates { font-size: 12.5px; color: #555; font-weight: 600; white-space: nowrap; }
+    h2 {
+      font-family: var(--mono-font);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
 
-        .edu { font-size: 13px; color: #333; margin: 7px 0; }
-        .edu strong { color: #0f172a; }
-        .edu .org { color: #2563eb; }
-        .edu .year { float: right; color: #666; font-weight: 600; }
-        .edu .score { color: #059669; font-weight: 600; font-size: 12px; }
-        .skilllist { list-style: none; }
+    p { font-size: 13.2px; color: var(--ink-2); }
 
-        .print-hint {
-            text-align: center;
-            font-size: 12px;
-            color: #888;
-            margin: 18px 0 0;
-        }
-        .print-hint button {
-            background: #2563eb;
-            color: #fff;
-            border: none;
-            border-radius: 999px;
-            padding: 8px 18px;
-            font-size: 12px;
-            cursor: pointer;
-            margin-left: 8px;
-        }
-        .print-hint button:hover { background: #1d4ed8; }
+    ul { list-style: none; margin-top: 6px; }
+    ul li {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin: 5px 0 5px 15px;
+      position: relative;
+      line-height: 1.55;
+    }
+    ul li::before {
+      content: "—";
+      position: absolute;
+      left: -15px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    strong { color: var(--ink); font-weight: 600; }
 
-        @media print {
-            body { background: #fff; padding: 0; }
-            .page { box-shadow: none; border-radius: 0; max-width: 100%; padding: 20px 10px; }
-            h2 { break-after: avoid; }
-            .job { break-inside: avoid; }
-            .print-hint { display: none; }
-        }
-    </style>
+    .skills-list { display: flex; flex-direction: column; gap: 7px; }
+    .skill { font-size: 13px; }
+    .skill strong { color: var(--ink); margin-right: 4px; }
+    .skill span { color: var(--muted); }
+
+    .job {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .job:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .job-title {
+      font-family: var(--heading-font);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .job-dates {
+      font-family: var(--mono-font);
+      font-size: 11.5px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .job-company {
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .edu-list { display: flex; flex-direction: column; gap: 7px; }
+    .edu {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .edu .org { color: var(--muted); }
+    .edu .year {
+      font-family: var(--mono-font);
+      font-size: 11.5px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .edu a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .edu a:hover { text-decoration: underline; }
+    .edu-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .edu-note a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .edu-note a:hover { text-decoration: underline; }
+
+    .links-subtle {
+      font-family: var(--mono-font);
+      font-size: 11px;
+      color: var(--faint);
+      line-height: 1.9;
+    }
+    .links-subtle a { color: var(--muted); text-decoration: none; }
+    .links-subtle a:hover { color: var(--accent); text-decoration: underline; }
+
+    .print-hint {
+      text-align: center;
+      font-family: var(--mono-font);
+      font-size: 11.5px;
+      color: var(--faint);
+      margin-top: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .page { padding: 28px 22px; }
+      .head-contact { text-align: left; }
+      .edu { flex-direction: column; gap: 2px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .print-hint { display: none; }
+      .page {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        max-width: 100%;
+        padding: 12px 6px;
+        background: #fff;
+      }
+      h2 { break-after: avoid; }
+      .job { break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-    <div class="page">
-        <header class="centered">
-            <h1>STÉPHANE DUBE</h1>
-            <div class="title-role">AI Engineer &amp; Full-Stack Developer</div>
-            <div class="contact">
-                stephane@stephanedube.dev <span class="divider">|</span> +66 80-146-0954 <span class="divider">|</span> Southeast Asia (Canadian, remote-first)<br />
-                <a href="https://odinforge.stephanedube.dev" target="_blank" rel="noopener">Portfolio</a> <span class="divider">|</span>
-                <a href="https://stephane.stephanedube.dev" target="_blank" rel="noopener">Website</a> <span class="divider">|</span>
-                <a href="https://github.com/Dubestephane1" target="_blank" rel="noopener">GitHub</a> <span class="divider">|</span>
-                <a href="https://www.linkedin.com/in/dubestephane/" target="_blank" rel="noopener">LinkedIn</a> <span class="divider">|</span>
-                <a href="https://www.credly.com/users/stephanedube" target="_blank" rel="noopener">Credly</a>
-            </div>
-        </header>
+  <div class="toolbar">
+    <a href="./" class="back-link">← Back to Portfolio</a>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
 
-        <section>
-            <h2>Professional Summary</h2>
-            <p>AI Engineer and Full-Stack Developer with deep expertise in Supervised Fine-Tuning (SFT), Reinforcement Learning from Human Feedback (RLHF), and the practical deployment of AI agents for real-world automation. Currently training and evaluating LLMs for a leading AI provider with a 100% accuracy record on time-sensitive workflows. 10+ years shipping web applications and automation, plus productized AI services (MapleMind document intelligence, Agent Evidence governance reviews, and a scratch-built Python AI agent). Remote-first, bilingual (English/French), and actively certified: Harvard CS50 (AI, Python), Google IT Support &amp; IT Automation, Microsoft IT Support, and IBM DevOps &amp; Software Engineering (all courses complete).</p>
-        </section>
+  <div class="page">
+    <header class="resume-head">
+      <div class="head-identity">
+        <h1>Stéphane Dubé</h1>
+        <div class="role">AI Engineer &amp; Full-Stack Developer</div>
+      </div>
+      <div class="head-contact">
+        <div class="mono"><a href="mailto:stephane@stephanedube.dev">stephane@stephanedube.dev</a> <span class="divider">|</span> +66 80-146-0954</div>
+        <div>Southeast Asia (Canadian, remote-first)</div>
+        <div class="mono">
+          <a href="https://stephane.stephanedube.dev" target="_blank" rel="noopener">Website</a><span class="divider">·</span>
+          <a href="https://odinforge.stephanedube.dev" target="_blank" rel="noopener">OdinForge</a><span class="divider">·</span>
+          <a href="https://github.com/Dubestephane1" target="_blank" rel="noopener">GitHub</a><span class="divider">·</span>
+          <a href="https://www.linkedin.com/in/dubestephane/" target="_blank" rel="noopener">LinkedIn</a><span class="divider">·</span>
+          <a href="https://www.credly.com/users/stephanedube" target="_blank" rel="noopener">Credly</a>
+        </div>
+      </div>
+    </header>
 
-        <section>
-            <h2>Core Skills</h2>
-            <div class="skill"><strong>AI &amp; AI Agents:</strong> <span>SFT, RLHF, LLM Fine-tuning, Prompt Engineering, AI Agent Orchestration, Agentic Workflows, Human-in-the-Loop Evaluation, Local LLM Deployment (Ollama, Open WebUI), Gemini Agents &amp; CLI</span></div>
-            <div class="skill"><strong>Programming:</strong> <span>Python, JavaScript, PHP, MySQL, PineScript, HTML5, CSS3</span></div>
-            <div class="skill"><strong>Tools &amp; Platforms:</strong> <span>Git/GitHub, Cloudflare Pages, n8n Automation, Open WebUI, WordPress, Docker &amp; Kubernetes (studying)</span></div>
-            <div class="skill"><strong>Automation &amp; Data:</strong> <span>Web Scraping, API Integration, Data Pipelines, Analytics Reporting (Google Analytics)</span></div>
-            <div class="skill"><strong>Languages:</strong> <span>English (Fluent), French (Fluent)</span></div>
-        </section>
+    <section>
+      <h2>01 // Professional Summary</h2>
+      <p>AI Engineer and Full-Stack Developer with deep expertise in Supervised Fine-Tuning (SFT), Reinforcement Learning from Human Feedback (RLHF), and the practical deployment of AI agents for real-world automation. Currently training and evaluating LLMs for a leading AI provider with a <strong>100% accuracy record</strong> on time-sensitive workflows. 10+ years shipping web applications and automation, plus productized AI services (MapleMind document intelligence, Agent Evidence governance reviews, and a scratch-built Python AI agent). Remote-first, bilingual (English/French), and certified across Harvard CS50 (AI, Python), Google IT Support, Google IT Automation, Google Cloud Engineer, Microsoft IT Support, and IBM DevOps &amp; Software Engineering.</p>
+    </section>
 
-        <section>
-            <h2>Professional Experience</h2>
+    <section>
+      <h2>02 // Core Skills</h2>
+      <div class="skills-list">
+        <div class="skill"><strong>AI &amp; AI Agents:</strong> <span>SFT, RLHF, LLM Fine-tuning, Prompt Engineering, AI Agent Orchestration, Agentic Workflows, Human-in-the-Loop Evaluation, Local LLM Deployment (Ollama, Open WebUI), Gemini Agents &amp; CLI</span></div>
+        <div class="skill"><strong>Programming:</strong> <span>Python, JavaScript, PHP, MySQL, PineScript, HTML5, CSS3</span></div>
+        <div class="skill"><strong>Tools &amp; Platforms:</strong> <span>Git/GitHub, Cloudflare Pages, n8n Automation, Open WebUI, WordPress, Docker &amp; Kubernetes (studying)</span></div>
+        <div class="skill"><strong>Automation &amp; Data:</strong> <span>Web Scraping, API Integration, Data Pipelines, Analytics Reporting (Google Analytics)</span></div>
+        <div class="skill"><strong>Languages:</strong> <span>English (Fluent), French (Fluent)</span></div>
+      </div>
+    </section>
 
-            <div class="job">
-                <div class="job-header">
-                    <span class="job-title">AI Agent Operator</span>
-                    <span class="job-dates">May 2025 – Present</span>
-                </div>
-                <div class="job-company">Invisible Technologies · San Francisco (remote)</div>
-                <ul>
-                    <li>Conduct Supervised Fine-Tuning (SFT) by creating instruction-aligned training data for advanced LLMs.</li>
-                    <li>Perform Reinforcement Learning from Human Feedback (RLHF) — output ranking, preference labeling, and model behavior optimization.</li>
-                    <li>Execute time-sensitive remote workflows with <strong>100% accuracy</strong> while maintaining detailed performance logs.</li>
-                    <li>Evaluate and refine LLM responses against strict technical specifications, improving reasoning and instruction-following for a leading AI provider.</li>
-                </ul>
-            </div>
+    <section>
+      <h2>03 // Professional Experience</h2>
 
-            <div class="job">
-                <div class="job-header">
-                    <span class="job-title">AI Developer &amp; Full-Stack Engineer (Freelance / Founder)</span>
-                    <span class="job-dates">Jan 2015 – Present</span>
-                </div>
-                <div class="job-company">OdinForge Projects</div>
-                <ul>
-                    <li>Designed and shipped <strong>MapleMind</strong>, a private local AI document intelligence platform for real estate and professional firms — instant natural-language retrieval over contracts and policies.</li>
-                    <li>Built <strong>Agent Evidence</strong>, an independent AI agent safety &amp; governance review service delivering structured risk reports with file:line evidence.</li>
-                    <li>Developed <strong>Odin</strong>, a custom AI agent in Python handling multi-step reasoning, tool use, planning, and autonomous task execution with extensible memory.</li>
-                    <li>Architected LLM chat applications with streaming responses and clean, responsive UIs; shipped automation workflows (n8n + Python) for content scheduling and analytics, significantly reducing manual work.</li>
-                    <li>Designed and deployed responsive websites (WordPress, PHP, MySQL, Tailwind, Bootstrap), improving client engagement metrics.</li>
-                </ul>
-            </div>
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">AI Agent Operator</span>
+          <span class="job-dates">May 2025 – Present</span>
+        </div>
+        <div class="job-company">Invisible Technologies · San Francisco (Remote)</div>
+        <ul>
+          <li>Conduct Supervised Fine-Tuning (SFT) by creating instruction-aligned training data for advanced LLMs.</li>
+          <li>Perform Reinforcement Learning from Human Feedback (RLHF) — output ranking, preference labeling, and model behavior optimization.</li>
+          <li>Execute time-sensitive remote workflows with <strong>100% accuracy</strong> while maintaining detailed performance logs.</li>
+          <li>Evaluate and refine LLM responses against strict technical specifications, improving reasoning and instruction-following for a leading AI provider.</li>
+        </ul>
+      </div>
 
-            <div class="job">
-                <div class="job-header">
-                    <span class="job-title">Python &amp; English Second Language Tutor</span>
-                    <span class="job-dates">Feb 2021 – Present</span>
-                </div>
-                <div class="job-company">OMG Language Center, Chon Buri, Thailand</div>
-                <ul>
-                    <li>Taught Python and HTML, building foundational programming and automation skills.</li>
-                    <li>Created multimedia training materials achieving <strong>90% student satisfaction</strong>.</li>
-                </ul>
-            </div>
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">AI Developer &amp; Full-Stack Engineer (Freelance / Founder)</span>
+          <span class="job-dates">Jan 2015 – Present</span>
+        </div>
+        <div class="job-company">OdinForge Projects</div>
+        <ul>
+          <li>Designed and shipped <strong>MapleMind</strong>, a private local AI document intelligence platform for real estate and professional firms — instant natural-language retrieval over contracts and policies.</li>
+          <li>Built <strong>Agent Evidence</strong>, an independent AI agent safety &amp; governance review service delivering structured risk reports with file:line evidence.</li>
+          <li>Developed <strong>Odin</strong>, a custom AI agent in Python handling multi-step reasoning, tool use, planning, and autonomous task execution with extensible memory.</li>
+          <li>Architected LLM chat applications with streaming responses and clean, responsive UIs; shipped automation workflows (n8n + Python) for content scheduling and analytics, significantly reducing manual work.</li>
+          <li>Designed and deployed responsive websites (WordPress, PHP, MySQL, Tailwind, Bootstrap), improving client engagement metrics.</li>
+        </ul>
+      </div>
 
-            <div class="job">
-                <div class="job-header">
-                    <span class="job-title">Digital Marketing &amp; Sales – Dive Instructor</span>
-                    <span class="job-dates">May 2018 – Apr 2020</span>
-                </div>
-                <div class="job-company">Dolphin Divers, Koh Chang, Thailand</div>
-                <ul>
-                    <li>Increased course enrollment <strong>12%</strong> through targeted X (Twitter) and Google Ads campaigns.</li>
-                    <li>Structured scuba education programs, improving customer satisfaction and retention.</li>
-                </ul>
-            </div>
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Python &amp; English Second Language Tutor</span>
+          <span class="job-dates">Feb 2021 – Present</span>
+        </div>
+        <div class="job-company">OMG Language Center, Chon Buri, Thailand</div>
+        <ul>
+          <li>Taught Python and HTML, building foundational programming and automation skills.</li>
+          <li>Created multimedia training materials achieving <strong>90% student satisfaction</strong>.</li>
+        </ul>
+      </div>
 
-            <div class="job">
-                <div class="job-header">
-                    <span class="job-title">Automobile Sales Representative</span>
-                    <span class="job-dates">Feb 2004 – Jan 2014</span>
-                </div>
-                <div class="job-company">Mercedes-Benz Canada · Ford · Audi</div>
-                <ul>
-                    <li>Consistently ranked in the <strong>top 10%</strong> of sales performers across multiple premium brands.</li>
-                    <li>Awarded "Best Salesman" for four consecutive months in 2012.</li>
-                </ul>
-            </div>
-        </section>
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Digital Marketing &amp; Sales – Dive Instructor</span>
+          <span class="job-dates">May 2018 – Apr 2020</span>
+        </div>
+        <div class="job-company">Dolphin Divers, Koh Chang, Thailand</div>
+        <ul>
+          <li>Increased course enrollment <strong>12%</strong> through targeted X (Twitter) and Google Ads campaigns.</li>
+          <li>Structured scuba education programs, improving customer satisfaction and retention.</li>
+        </ul>
+      </div>
 
-        <section>
-            <h2>Education &amp; Certifications</h2>
-            <p class="edu"><strong>DevOps &amp; Software Engineering Professional Certificate</strong> <span class="org">· IBM · Coursera</span> <span class="year">2026</span></p>
-            <p class="edu"><strong>IT Support Professional</strong> <span class="org">· Google · Coursera</span> <span class="year">2026</span></p>
-            <p class="edu"><strong>IT Automation with Python Professional Certificate</strong> <span class="org">· Google · Coursera</span> <span class="year">2026</span></p>
-            <p class="edu"><strong>Google Cloud Engineer</strong> <span class="org">· Google Cloud · Coursera</span> <span class="year">2026</span></p>
-            <p class="edu"><strong>IT Support Specialist Professional Certificate</strong> <span class="org">· Microsoft · Coursera</span> <span class="year">2026</span></p>
-            <p class="edu"><strong>CS50 Introduction to Artificial Intelligence with Python</strong> <span class="org">· Harvard University</span> <span class="year">2023</span></p>
-            <p class="edu"><strong>CS50 Programming with Python</strong> <span class="org">· Harvard University</span> <span class="year">2022</span></p>
-            <p class="edu"><strong>Web Design and Programming</strong> <span class="org">· CEGEP Trois-Rivières, Canada</span> <span class="year">2015</span></p>
-            <p class="edu"><strong>Google Skills Badges</strong> <span class="org">· 60+ badges (Gemini, LLMs, Generative AI, Responsible AI)</span> <span class="year"><a href="https://www.skills.google/public_profiles/04a83f8f-3acf-40f5-9893-2fe1a235a5d3" target="_blank" rel="noopener" style="color:#2563eb;">Profile</a></span></p>
-            <p class="edu" style="margin-top:12px; color:#666; font-size:12.5px;">41 course-level certificates earned inside the programs above. All verified badges: <a href="https://www.credly.com/users/stephanedube" target="_blank" rel="noopener" style="color:#2563eb;">credly.com/users/stephanedube</a></p>
-        </section>
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Automobile Sales Representative</span>
+          <span class="job-dates">Feb 2004 – Jan 2014</span>
+        </div>
+        <div class="job-company">Mercedes-Benz Canada · Ford · Audi</div>
+        <ul>
+          <li>Consistently ranked in the <strong>top 10%</strong> of sales performers across multiple premium brands.</li>
+          <li>Awarded "Best Salesman" for four consecutive months in 2012.</li>
+        </ul>
+      </div>
+    </section>
 
-        <section>
-            <h2>Key Achievements</h2>
-            <ul>
-                <li>Transitioned from web development and digital marketing into specialized AI model training (SFT &amp; RLHF) for global AI projects.</li>
-                <li>Earned <strong>7 professional certificates in 2022–2026</strong> (2× Harvard, Google IT Support, Google IT Automation, Microsoft IT Support, Google Cloud Engineer, IBM DevOps &amp; Software Engineering) — plus 60+ Google skill badges and 41 course-level certificates inside those programs.</li>
-                <li>Launched two productized AI services (MapleMind, Agent Evidence) from concept to production — including marketing, pricing, and sales.</li>
-                <li>Achieved <strong>100% accuracy</strong> on time-sensitive remote AI training workflows for a leading AI provider.</li>
-            </ul>
-        </section>
+    <section>
+      <h2>04 // Education &amp; Certifications</h2>
+      <div class="edu-list">
+        <div class="edu"><div><strong>DevOps &amp; Software Engineering Professional Certificate</strong> <span class="org">· IBM · Coursera</span></div><span class="year">2026</span></div>
+        <div class="edu"><div><strong>Google Cloud Engineer</strong> <span class="org">· Google Cloud · Coursera</span></div><span class="year">2026</span></div>
+        <div class="edu"><div><strong>IT Automation with Python Professional Certificate</strong> <span class="org">· Google · Coursera</span></div><span class="year">2026</span></div>
+        <div class="edu"><div><strong>IT Support Professional</strong> <span class="org">· Google · Coursera</span></div><span class="year">2026</span></div>
+        <div class="edu"><div><strong>IT Support Specialist Professional Certificate</strong> <span class="org">· Microsoft · Coursera</span></div><span class="year">2026</span></div>
+        <div class="edu"><div><strong>CS50 Introduction to Artificial Intelligence with Python</strong> <span class="org">· Harvard University</span></div><span class="year">2023</span></div>
+        <div class="edu"><div><strong>CS50 Programming with Python</strong> <span class="org">· Harvard University</span></div><span class="year">2022</span></div>
+        <div class="edu"><div><strong>Web Design and Programming</strong> <span class="org">· CEGEP Trois-Rivières, Canada</span></div><span class="year">2015</span></div>
+        <div class="edu"><div><strong>Google Skills Badges</strong> <span class="org">· 60+ badges (Gemini, LLMs, Generative AI, Responsible AI)</span></div><span class="year"><a href="https://www.skills.google/public_profiles/04a83f8f-3acf-40f5-9893-2fe1a235a5d3" target="_blank" rel="noopener">Profile ↗</a></span></div>
+      </div>
+      <p class="edu-note">41 course-level certificates earned inside the programs above. All verified badges: <a href="https://www.credly.com/users/stephanedube" target="_blank" rel="noopener">credly.com/users/stephanedube</a></p>
+    </section>
 
-        <section>
-            <h2>Links</h2>
-            <p class="links-subtle">
-                <a href="https://odinforge.stephanedube.dev" target="_blank" rel="noopener">odinforge.stephanedube.dev</a> <span class="divider">·</span>
-                <a href="https://stephane.stephanedube.dev" target="_blank" rel="noopener">stephane.stephanedube.dev</a> <span class="divider">·</span>
-                <a href="https://github.com/Dubestephane1" target="_blank" rel="noopener">github.com/Dubestephane1</a> <span class="divider">·</span>
-                <a href="https://www.linkedin.com/in/dubestephane/" target="_blank" rel="noopener">linkedin.com/in/dubestephane</a> <span class="divider">·</span>
-                <a href="https://www.credly.com/users/stephanedube" target="_blank" rel="noopener">credly.com/users/stephanedube</a>
-            </p>
-        </section>
+    <section>
+      <h2>05 // Key Achievements</h2>
+      <ul>
+        <li>Transitioned from web development and digital marketing into specialized AI model training (SFT &amp; RLHF) for global AI projects.</li>
+        <li>Earned <strong>7 professional certificates in 2022–2026</strong> (2× Harvard, Google IT Support, Google IT Automation, Microsoft IT Support, Google Cloud Engineer, IBM DevOps &amp; Software Engineering) — plus 60+ Google skill badges and 41 course-level certificates inside those programs.</li>
+        <li>Launched two productized AI services (MapleMind, Agent Evidence) from concept to production — including marketing, pricing, and sales.</li>
+        <li>Achieved <strong>100% accuracy</strong> on time-sensitive remote AI training workflows for a leading AI provider.</li>
+      </ul>
+    </section>
 
-        <p class="print-hint">Tip: use your browser's Print → "Save as PDF" for a shareable copy. <button onclick="window.print()">Print / Save PDF</button></p>
-    </div>
+    <section>
+      <h2>06 // Links</h2>
+      <p class="links-subtle">
+        <a href="https://stephane.stephanedube.dev" target="_blank" rel="noopener">stephane.stephanedube.dev</a> <span class="divider">·</span>
+        <a href="https://odinforge.stephanedube.dev" target="_blank" rel="noopener">odinforge.stephanedube.dev</a> <span class="divider">·</span>
+        <a href="https://github.com/Dubestephane1" target="_blank" rel="noopener">github.com/Dubestephane1</a> <span class="divider">·</span>
+        <a href="https://www.linkedin.com/in/dubestephane/" target="_blank" rel="noopener">linkedin.com/in/dubestephane</a> <span class="divider">·</span>
+        <a href="https://www.credly.com/users/stephanedube" target="_blank" rel="noopener">credly.com/users/stephanedube</a>
+      </p>
+    </section>
+  </div>
+
+  <p class="print-hint">Tip: Click "Print / Save PDF" above for a clean, print-ready copy.</p>
 </body>
 </html>
